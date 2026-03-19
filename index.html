@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Saravanan Wood Furniture</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --wood:#8B4513;--wood-dark:#5C2E00;--wood-light:#C68642;
+  --gold:#C9A84C;--gold-light:#E8C97A;
+  --cream:#FBF6EE;--warm:#F5ECD7;--bone:#EAD9C0;
+  --charcoal:#1A1410;--smoke:#2C2420;--bark:#3D2B1F;
+  --text:#1A1410;--muted:#8A7060;--light:#FFFDF9;
+  --green:#2D6A4F;--red:#C0392B;--blue:#2563eb;
+  --shadow:0 4px 24px rgba(0,0,0,.12);
+  --shadow-lg:0 16px 56px rgba(0,0,0,.2);
+}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;}
+
+/* LOADER */
+.full-loader{position:fixed;inset:0;background:var(--charcoal);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999;transition:opacity .6s;}
+.full-loader.hide{opacity:0;pointer-events:none;}
+.loader-icon{font-size:64px;animation:pulse 1.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.1);opacity:.7;}}
+.loader-brand{font-family:'Cormorant Garamond',serif;font-size:28px;color:#fff;margin-top:20px;font-weight:600;}
+.loader-sub{font-size:13px;color:rgba(255,255,255,.4);margin-top:6px;letter-spacing:2px;text-transform:uppercase;}
+
+/* HEADER */
+header{background:var(--charcoal);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:72px;position:sticky;top:0;z-index:200;box-shadow:0 2px 24px rgba(0,0,0,.4);}
+.brand{display:flex;align-items:center;gap:14px;}
+.brand-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--wood),var(--wood-light));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 16px rgba(139,69,19,.5);}
+.brand-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;line-height:1.1;letter-spacing:.5px;}
+.brand-sub{font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:500;}
+.header-nav{display:flex;align-items:center;gap:6px;}
+.hnav{padding:8px 20px;border-radius:8px;border:none;cursor:pointer;font-family:'Jost',sans-serif;font-size:13px;font-weight:600;transition:all .2s;background:rgba(255,255,255,.08);color:#ccc;letter-spacing:.3px;}
+.hnav.active{background:var(--wood)!important;color:#fff!important;}
+.hnav:hover:not(.active){background:rgba(255,255,255,.15);color:#fff;}
+.cart-pill{display:flex;align-items:center;gap:8px;padding:8px 20px;background:var(--gold);color:var(--charcoal);border:none;border-radius:8px;cursor:pointer;font-family:'Jost',sans-serif;font-size:13px;font-weight:700;transition:all .2s;margin-left:8px;}
+.cart-pill:hover{background:var(--gold-light);transform:scale(1.03);}
+.cart-badge{background:var(--red);color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:800;}
+.admin-logout-btn{padding:7px 16px;background:rgba(255,255,255,.08);color:#ccc;border:none;border-radius:8px;cursor:pointer;font-family:'Jost',sans-serif;font-size:13px;font-weight:600;transition:.2s;margin-left:4px;}
+.admin-logout-btn:hover{background:var(--red);color:#fff;}
+
+/* PAGE */
+.page{display:none;}
+.page.active{display:block;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--wood-dark) 0%,var(--bark) 50%,var(--charcoal) 100%);padding:80px 40px 64px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 50 Q25 25 50 50 Q75 75 100 50' stroke='%23ffffff' stroke-width='.3' fill='none' opacity='.06'/%3E%3C/svg%3E") repeat;}
+.hero-tag{display:inline-block;padding:6px 18px;background:rgba(201,168,76,.2);border:1px solid rgba(201,168,76,.4);border-radius:999px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold-light);margin-bottom:20px;position:relative;}
+.hero h2{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:700;color:#fff;line-height:1.1;margin-bottom:16px;position:relative;}
+.hero h2 span{color:var(--gold);}
+.hero p{color:rgba(255,255,255,.6);font-size:17px;max-width:520px;margin:0 auto 32px;position:relative;line-height:1.7;}
+.hero-stats{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;position:relative;}
+.hero-stat{text-align:center;}
+.hero-stat-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--gold);}
+.hero-stat-lbl{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase;}
+
+/* SEARCH */
+.search-bar{background:#fff;border-bottom:1px solid rgba(0,0,0,.07);padding:16px 40px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.search-input{flex:1;min-width:200px;padding:10px 16px;border:2px solid #e5ddd5;border-radius:10px;font-family:'Jost',sans-serif;font-size:14px;color:var(--text);background:var(--cream);transition:.2s;}
+.search-input:focus{outline:none;border-color:var(--wood);}
+.search-input::placeholder{color:var(--muted);}
+.chips{display:flex;gap:8px;flex-wrap:wrap;}
+.chip{padding:7px 16px;border-radius:999px;border:2px solid #ddd;background:#fff;cursor:pointer;font-size:12px;font-weight:600;font-family:'Jost',sans-serif;transition:.2s;white-space:nowrap;}
+.chip.on,.chip:hover{background:var(--wood);border-color:var(--wood);color:#fff;}
+
+/* PRODUCTS */
+.shop-section{padding:40px;max-width:1400px;margin:0 auto;}
+.section-hd{display:flex;align-items:baseline;gap:12px;margin-bottom:28px;}
+.section-hd h2{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;}
+.section-hd span{font-size:13px;color:var(--muted);font-weight:500;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px;}
+.p-card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 2px 16px rgba(0,0,0,.08);transition:all .35s;border:1px solid rgba(0,0,0,.04);animation:fadeUp .4s ease both;cursor:pointer;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+.p-card:hover{transform:translateY(-8px);box-shadow:0 20px 48px rgba(0,0,0,.16);}
+.p-img-wrap{height:200px;overflow:hidden;background:var(--warm);position:relative;}
+.p-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.p-card:hover .p-img-wrap img{transform:scale(1.06);}
+.p-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:72px;background:linear-gradient(135deg,var(--warm),var(--bone));}
+.p-cat-badge{position:absolute;top:12px;left:12px;padding:4px 12px;background:rgba(28,20,16,.75);color:#fff;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;backdrop-filter:blur(4px);}
+.p-body{padding:18px 20px;}
+.p-name{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;margin-bottom:6px;color:var(--text);}
+.p-about{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.p-foot{display:flex;align-items:center;justify-content:space-between;}
+.p-price{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--wood);}
+.p-price span{font-size:13px;color:var(--muted);font-family:'Jost',sans-serif;font-weight:400;}
+.add-btn{width:38px;height:38px;background:var(--wood);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;transition:all .2s;box-shadow:0 4px 12px rgba(139,69,19,.35);}
+.add-btn:hover{background:var(--wood-dark);transform:scale(1.1);}
+.qty-ctrl{display:flex;align-items:center;gap:8px;}
+.qty-btn{width:32px;height:32px;border-radius:50%;border:2px solid var(--wood);background:#fff;color:var(--wood);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;transition:.2s;}
+.qty-btn:hover{background:var(--wood);color:#fff;}
+.qty-num{font-weight:700;font-size:15px;min-width:22px;text-align:center;}
+.empty-grid{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--muted);}
+.empty-grid .ei{font-size:72px;margin-bottom:16px;}
+.empty-grid p{font-size:16px;}
+
+/* CART DRAWER */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:300;display:none;backdrop-filter:blur(3px);}
+.overlay.show{display:block;}
+.drawer{position:fixed;right:0;top:0;bottom:0;width:440px;background:#fff;z-index:400;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .38s cubic-bezier(.4,0,.2,1);box-shadow:-8px 0 48px rgba(0,0,0,.2);}
+.drawer.open{transform:none;}
+.drawer-head{padding:22px 26px;background:var(--charcoal);color:#fff;display:flex;align-items:center;justify-content:space-between;}
+.drawer-head h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;}
+.close-btn{width:36px;height:36px;background:rgba(255,255,255,.1);border:none;color:#fff;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.close-btn:hover{background:var(--red);}
+.drawer-items{flex:1;overflow-y:auto;padding:18px;}
+.cart-item{display:flex;gap:14px;padding:14px;background:var(--cream);border-radius:14px;margin-bottom:12px;border:1px solid rgba(0,0,0,.05);}
+.ci-img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--warm);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px;}
+.ci-img img{width:100%;height:100%;object-fit:cover;border-radius:10px;}
+.ci-info{flex:1;}
+.ci-name{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:16px;margin-bottom:3px;}
+.ci-price{font-size:12px;color:var(--muted);}
+.ci-actions{display:flex;align-items:center;gap:6px;margin-top:6px;}
+.ci-qty-btn{width:26px;height:26px;border-radius:50%;border:2px solid var(--wood);background:#fff;color:var(--wood);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700;}
+.ci-qty-btn:hover{background:var(--wood);color:#fff;}
+.ci-qty{font-weight:700;font-size:14px;min-width:20px;text-align:center;}
+.ci-total{font-weight:700;color:var(--wood);font-size:15px;margin-left:auto;}
+.drawer-foot{padding:22px 26px;border-top:1px solid #eee;}
+.form-section-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+.form-row{margin-bottom:10px;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.form-label{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;display:block;letter-spacing:.5px;text-transform:uppercase;}
+.form-input{width:100%;padding:10px 14px;border:2px solid #e5ddd5;border-radius:10px;font-family:'Jost',sans-serif;font-size:14px;color:var(--text);background:var(--cream);transition:.2s;}
+.form-input:focus{outline:none;border-color:var(--wood);}
+.price-summary{background:var(--warm);border-radius:12px;padding:14px;margin:14px 0;}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+.sum-row.total{font-weight:700;font-size:17px;color:var(--wood);border-top:1px solid var(--bone);padding-top:8px;margin-top:4px;}
+.place-btn{width:100%;padding:15px;background:var(--wood);color:#fff;border:none;border-radius:12px;cursor:pointer;font-family:'Jost',sans-serif;font-size:15px;font-weight:700;transition:all .2s;letter-spacing:.5px;}
+.place-btn:hover{background:var(--wood-dark);}
+.place-btn:disabled{background:#ccc;cursor:not-allowed;}
+.cart-empty-state{text-align:center;padding:48px 20px;color:var(--muted);}
+.cart-empty-state .e{font-size:64px;margin-bottom:14px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--green);color:#fff;padding:14px 28px;border-radius:12px;font-weight:600;font-size:15px;z-index:999;transition:transform .4s;box-shadow:0 8px 32px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ══════════ ADMIN LOGIN PAGE ══════════ */
+.admin-login-page{display:none;position:fixed;inset:0;z-index:600;background:linear-gradient(135deg,var(--wood-dark) 0%,var(--charcoal) 100%);align-items:center;justify-content:center;}
+.admin-login-page.show{display:flex;}
+.admin-login-page::before{content:'';position:absolute;inset:0;opacity:.04;background:repeating-linear-gradient(45deg,#fff 0,#fff 1px,transparent 0,transparent 50%) 0/20px 20px;}
+.al-card{position:relative;background:#fff;border-radius:28px;width:420px;max-width:92vw;padding:48px 40px;box-shadow:0 40px 100px rgba(0,0,0,.45);text-align:center;animation:cardIn .4s ease;}
+@keyframes cardIn{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+.al-logo{width:76px;height:76px;background:linear-gradient(135deg,var(--wood),var(--wood-light));border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 20px;box-shadow:0 8px 28px rgba(139,69,19,.4);}
+.al-brand{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.al-sub{font-size:11px;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;font-weight:600;margin-bottom:32px;}
+.al-divider{height:1px;background:linear-gradient(90deg,transparent,#ddd,transparent);margin-bottom:28px;}
+.al-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;text-align:left;display:block;margin-bottom:6px;}
+.al-input-wrap{position:relative;margin-bottom:14px;}
+.al-input{width:100%;padding:14px 50px 14px 18px;border:2px solid #e5ddd5;border-radius:12px;font-family:'Jost',sans-serif;font-size:15px;color:var(--text);background:var(--cream);transition:.2s;}
+.al-input:focus{outline:none;border-color:var(--wood);background:#fff;}
+.al-eye{position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;color:var(--muted);}
+.al-error{background:#fef2f2;border:1px solid #fecaca;color:#dc2626;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;margin-bottom:14px;display:none;}
+.al-error.show{display:block;}
+.al-btn{width:100%;padding:15px;background:linear-gradient(135deg,var(--wood),var(--wood-light));color:#fff;border:none;border-radius:14px;cursor:pointer;font-family:'Jost',sans-serif;font-size:16px;font-weight:700;transition:all .25s;box-shadow:0 6px 20px rgba(139,69,19,.35);margin-bottom:12px;letter-spacing:.5px;}
+.al-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(139,69,19,.4);}
+.al-back{width:100%;padding:12px;background:#f5f0ea;color:var(--muted);border:none;border-radius:12px;cursor:pointer;font-family:'Jost',sans-serif;font-size:14px;font-weight:600;transition:.2s;}
+.al-back:hover{background:var(--bone);color:var(--text);}
+
+/* ══════════ ADMIN PAGE ══════════ */
+.admin-wrap{max-width:1360px;margin:0 auto;padding:36px 40px;}
+.admin-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:16px;}
+.admin-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;}
+.admin-title span{color:var(--wood);}
+.admin-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;background:var(--wood-dark);color:#fff;border-radius:999px;font-size:12px;font-weight:600;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.stat-card{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;border-left:4px solid transparent;}
+.stat-card.s1{border-color:var(--blue);}
+.stat-card.s2{border-color:#f59e0b;}
+.stat-card.s3{border-color:var(--green);}
+.stat-card.s4{border-color:var(--wood);}
+.stat-icon{font-size:34px;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;line-height:1;}
+.stat-lbl{font-size:12px;color:var(--muted);font-weight:500;margin-top:2px;}
+.admin-tabs{display:flex;gap:4px;margin-bottom:24px;border-bottom:2px solid #eee;}
+.atab{padding:11px 24px;border:none;background:none;cursor:pointer;font-family:'Jost',sans-serif;font-size:14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px;transition:.2s;}
+.atab.on{color:var(--wood);border-bottom-color:var(--wood);}
+.atab:hover{color:var(--text);}
+.atab-cnt{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--wood);color:#fff;font-size:10px;font-weight:800;margin-left:6px;}
+.admin-panel{display:none;}
+.admin-panel.on{display:block;}
+.panel-box{background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;}
+.panel-top{padding:20px 26px;border-bottom:1px solid #f0ede8;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.panel-top h3{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;}
+.filter-select{padding:8px 14px;border:2px solid #e5ddd5;border-radius:10px;font-family:'Jost',sans-serif;font-size:13px;background:var(--cream);cursor:pointer;}
+table{width:100%;border-collapse:collapse;}
+thead{background:var(--cream);}
+th{padding:13px 18px;text-align:left;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #ede8e0;}
+td{padding:15px 18px;border-bottom:1px solid #f5f0ea;font-size:14px;vertical-align:middle;}
+tr:last-child td{border:none;}
+tr:hover td{background:#fffdf9;}
+.order-code{font-weight:700;color:var(--wood);font-size:13px;}
+.cust-cell{font-weight:600;}
+.cust-cell small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px;}
+.items-cell{font-size:12px;color:var(--muted);max-width:220px;line-height:1.8;}
+.price-cell{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:18px;color:var(--wood);}
+.price-cell small{display:block;font-family:'Jost',sans-serif;color:var(--muted);font-size:11px;font-weight:400;}
+.sb{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.5px;}
+.sb.pending{background:#fff7ed;color:#ea580c;border:1px solid #fed7aa;}
+.sb.confirmed{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;}
+.sb.cancelled{background:#fef2f2;color:#dc2626;border:1px solid #fecaca;}
+.sb-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
+.action-btns{display:flex;gap:6px;flex-wrap:wrap;}
+.act-btn{padding:6px 14px;border-radius:8px;border:none;cursor:pointer;font-family:'Jost',sans-serif;font-size:12px;font-weight:700;transition:.2s;}
+.act-btn.confirm{background:#dcfce7;color:#16a34a;}
+.act-btn.confirm:hover{background:#16a34a;color:#fff;}
+.act-btn.cancel{background:#fee2e2;color:#dc2626;}
+.act-btn.cancel:hover{background:#dc2626;color:#fff;}
+.act-btn.restore{background:#fff7ed;color:#ea580c;}
+.act-btn.restore:hover{background:#ea580c;color:#fff;}
+.act-btn.del{background:#fee2e2;color:#dc2626;}
+.act-btn.del:hover{background:#dc2626;color:#fff;}
+.date-cell{font-size:12px;color:var(--muted);}
+.no-data{text-align:center;padding:64px 20px;color:var(--muted);}
+.no-data .ndi{font-size:60px;margin-bottom:14px;}
+.add-prod-btn{padding:10px 22px;background:var(--wood);color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:'Jost',sans-serif;font-size:13px;font-weight:700;transition:.2s;display:flex;align-items:center;gap:6px;}
+.add-prod-btn:hover{background:var(--wood-dark);}
+.prod-thumb{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--warm);display:flex;align-items:center;justify-content:center;font-size:22px;}
+.prod-cat-badge{padding:3px 10px;background:var(--bone);border-radius:999px;font-size:11px;font-weight:700;}
+
+/* Date filter */
+.date-filter-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.date-group-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;padding:16px 18px 8px;color:var(--wood);border-top:2px solid var(--bone);}
+.date-group-title:first-child{border-top:none;}
+
+/* ADD PRODUCT MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal-overlay.show{display:flex;}
+.modal{background:#fff;border-radius:24px;width:540px;max-width:95vw;max-height:90vh;overflow-y:auto;padding:36px;box-shadow:0 32px 80px rgba(0,0,0,.3);animation:modalIn .3s ease;}
+@keyframes modalIn{from{opacity:0;transform:scale(.93);}to{opacity:1;transform:none;}}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;margin-bottom:24px;}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.mgrid .full{grid-column:1/-1;}
+.ml{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;display:block;letter-spacing:.5px;text-transform:uppercase;}
+.mi{width:100%;padding:11px 14px;border:2px solid #e5ddd5;border-radius:10px;font-family:'Jost',sans-serif;font-size:14px;color:var(--text);background:var(--cream);transition:.2s;}
+.mi:focus{outline:none;border-color:var(--wood);}
+textarea.mi{resize:vertical;min-height:80px;}
+.img-upload-area{border:2px dashed #e0d5c5;border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:.2s;background:var(--cream);}
+.img-upload-area:hover{border-color:var(--wood);background:var(--warm);}
+.img-upload-area.has-img{padding:0;border:none;}
+.img-preview{width:100%;height:180px;object-fit:cover;border-radius:12px;}
+.upload-icon{font-size:36px;margin-bottom:8px;}
+.upload-text{font-size:14px;color:var(--muted);font-weight:500;}
+.upload-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+.modal-actions{display:flex;gap:10px;margin-top:24px;}
+.modal-save{flex:1;padding:13px;background:var(--wood);color:#fff;border:none;border-radius:12px;cursor:pointer;font-family:'Jost',sans-serif;font-size:15px;font-weight:700;transition:.2s;}
+.modal-save:hover{background:var(--wood-dark);}
+.modal-save:disabled{background:#ccc;cursor:not-allowed;}
+.modal-cancel{padding:13px 24px;background:#f0ede8;color:var(--text);border:none;border-radius:12px;cursor:pointer;font-family:'Jost',sans-serif;font-size:15px;font-weight:600;transition:.2s;}
+.modal-cancel:hover{background:#e0dbd4;}
+
+/* VIEW ORDER MODAL */
+.order-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;}
+.od-field{background:var(--cream);border-radius:10px;padding:12px 14px;}
+.od-label{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+.od-val{font-size:14px;font-weight:600;color:var(--text);}
+.od-items{background:var(--warm);border-radius:12px;padding:14px;margin-bottom:16px;}
+.od-item-row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.06);}
+.od-item-row:last-child{border:none;}
+
+@media(max-width:1024px){.stats-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:900px){
+  header{padding:0 16px;}
+  .brand-sub{display:none;}
+  .hero{padding:48px 20px 40px;}
+  .hero h2{font-size:38px;}
+  .search-bar,.shop-section,.admin-wrap{padding-left:16px;padding-right:16px;}
+  .drawer{width:100vw;}
+  .mgrid{grid-template-columns:1fr;}
+  .order-detail-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .hero h2{font-size:30px;}
+  .stats-grid{grid-template-columns:1fr 1fr;}
+  th,td{padding:10px 12px;font-size:13px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="full-loader" id="fullLoader">
+  <span class="loader-icon">🪵</span>
+  <div class="loader-brand">Saravanan Wood Furniture</div>
+  <div class="loader-sub">Loading products...</div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <div class="brand-icon">🪑</div>
+    <div>
+      <div class="brand-name">Saravanan Wood Furniture</div>
+      <div class="brand-sub">Crafted with Passion</div>
+    </div>
+  </div>
+  <nav class="header-nav">
+    <button class="hnav active" id="shopNavBtn" onclick="showPage('user',this)">🛒 Shop</button>
+    <button class="hnav" id="adminNavBtn" onclick="showPage('admin',this)">⚙️ Admin</button>
+    <button class="admin-logout-btn" id="logoutBtn" style="display:none;" onclick="adminLogout()">🚪 Logout</button>
+    <button class="cart-pill" onclick="openCart()">🛍️ Cart <span class="cart-badge" id="cartCount">0</span></button>
+  </nav>
+</header>
+
+<!-- USER PAGE -->
+<div class="page active" id="userPage">
+  <div class="hero">
+    <div class="hero-tag">✦ Premium Handcrafted Furniture</div>
+    <h2>Timeless Wood,<br/><span>Lasting Comfort</span></h2>
+    <p>Beautifully crafted furniture made from finest quality wood. Each piece tells a story of craftsmanship and tradition.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">15+</div><div class="hero-stat-lbl">Years Experience</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">500+</div><div class="hero-stat-lbl">Happy Customers</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-lbl">Teak Wood</div></div>
+    </div>
+  </div>
+  <div class="search-bar">
+    <input class="search-input" id="searchInput" type="text" placeholder="🔍  Search sofa, table, bed, chair..." oninput="renderProducts()"/>
+    <div class="chips" id="filterChips">
+      <button class="chip on" onclick="setFilter('All',this)">All</button>
+      <button class="chip" onclick="setFilter('Sofa',this)">🛋️ Sofa</button>
+      <button class="chip" onclick="setFilter('Bed',this)">🛏️ Bed</button>
+      <button class="chip" onclick="setFilter('Table',this)">🪑 Table</button>
+      <button class="chip" onclick="setFilter('Chair',this)">💺 Chair</button>
+      <button class="chip" onclick="setFilter('Wardrobe',this)">🚪 Wardrobe</button>
+      <button class="chip" onclick="setFilter('Other',this)">📦 Other</button>
+    </div>
+  </div>
+  <section class="shop-section">
+    <div class="section-hd">
+      <h2>Our Collection</h2>
+      <span id="prodCount"></span>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="page" id="adminPage">
+  <div class="admin-wrap">
+    <div class="admin-top">
+      <div>
+        <h2 class="admin-title">Admin <span>Dashboard</span></h2>
+        <p style="color:var(--muted);font-size:14px;margin-top:4px;">Saravanan Wood Furniture — Management Panel</p>
+      </div>
+      <span class="admin-pill">🔐 Admin Access</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card s1"><div class="stat-icon">📦</div><div><div class="stat-num" id="st-total">0</div><div class="stat-lbl">Total Orders</div></div></div>
+      <div class="stat-card s2"><div class="stat-icon">⏳</div><div><div class="stat-num" id="st-pending">0</div><div class="stat-lbl">Pending</div></div></div>
+      <div class="stat-card s3"><div class="stat-icon">✅</div><div><div class="stat-num" id="st-confirmed">0</div><div class="stat-lbl">Confirmed</div></div></div>
+      <div class="stat-card s4"><div class="stat-icon">💰</div><div><div class="stat-num" id="st-revenue">₹0</div><div class="stat-lbl">Revenue</div></div></div>
+    </div>
+    <div class="admin-tabs">
+      <button class="atab on" onclick="switchTab('orders',this)">📦 Orders <span class="atab-cnt" id="pendingBadge">0</span></button>
+      <button class="atab" onclick="switchTab('products',this)">🪑 Products</button>
+    </div>
+
+    <!-- Orders Panel -->
+    <div class="admin-panel on" id="panel-orders">
+      <div class="panel-box">
+        <div class="panel-top">
+          <h3>📋 All Orders</h3>
+          <div class="date-filter-row">
+            <button class="add-prod-btn" style="background:var(--green);" onclick="loadOrders()">🔄 Refresh</button>
+            <select class="filter-select" id="orderFilter" onchange="renderOrdersTable()">
+              <option value="all">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <select class="filter-select" id="dateFilter" onchange="renderOrdersTable()">
+              <option value="all">All Dates</option>
+              <option value="today">Today</option>
+              <option value="tomorrow">Tomorrow</option>
+              <option value="week">This Week</option>
+            </select>
+          </div>
+        </div>
+        <div id="ordersContainer"></div>
+      </div>
+    </div>
+
+    <!-- Products Panel -->
+    <div class="admin-panel" id="panel-products">
+      <div class="panel-box">
+        <div class="panel-top">
+          <h3>🪑 Product Catalog</h3>
+          <button class="add-prod-btn" onclick="openAddModal()">➕ Add Product</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>About</th><th>Actions</th></tr></thead>
+            <tbody id="prodBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>🛍️ Your Cart</h3>
+    <button class="close-btn" onclick="closeCart()">✕</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div id="drawerFoot" style="display:none;padding:20px 26px;border-top:1px solid #eee;max-height:60vh;overflow-y:auto;">
+    <div class="form-section-title">Customer Details</div>
+    <div class="form-row"><label class="form-label">Full Name *</label><input class="form-input" id="cName" placeholder="Enter your full name"/></div>
+    <div class="form-row-2">
+      <div><label class="form-label">Phone *</label><input class="form-input" id="cPhone" placeholder="10-digit number" type="tel"/></div>
+      <div><label class="form-label">Email</label><input class="form-input" id="cEmail" placeholder="email@example.com" type="email"/></div>
+    </div>
+    <div class="form-row"><label class="form-label">Full Address *</label><input class="form-input" id="cAddr" placeholder="Door No, Street, Area"/></div>
+    <div class="form-row-2">
+      <div><label class="form-label">City *</label><input class="form-input" id="cCity" placeholder="City"/></div>
+      <div><label class="form-label">Pincode *</label><input class="form-input" id="cPin" placeholder="600001" type="tel" maxlength="6"/></div>
+    </div>
+    <div class="price-summary" id="priceSummary"></div>
+    <button class="place-btn" id="placeBtn" onclick="placeOrder()">🎉 Place Order</button>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="addModal">
+  <div class="modal">
+    <h3 class="modal-title">➕ Add New Product</h3>
+    <div class="mgrid">
+      <div class="full">
+        <label class="ml">Product Image</label>
+        <div class="img-upload-area" id="imgUploadArea" onclick="document.getElementById('imgFileInput').click()">
+          <div id="imgPlaceholder">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">Click to upload image</div>
+            <div class="upload-sub">JPG, PNG, WEBP supported</div>
+          </div>
+          <img id="imgPreview" class="img-preview" style="display:none;"/>
+        </div>
+        <input type="file" id="imgFileInput" accept="image/*" style="display:none;" onchange="handleImgSelect(this)"/>
+      </div>
+      <div class="full"><label class="ml">Product Name *</label><input class="mi" id="mName" placeholder="e.g. Teak Wood Sofa Set"/></div>
+      <div><label class="ml">Category</label>
+        <select class="mi" id="mCat">
+          <option>Sofa</option><option>Bed</option><option>Table</option>
+          <option>Chair</option><option>Wardrobe</option><option>Other</option>
+        </select>
+      </div>
+      <div><label class="ml">Price (₹) *</label><input class="mi" id="mPrice" type="number" placeholder="25000"/></div>
+      <div class="full"><label class="ml">About / Description</label><textarea class="mi" id="mAbout" placeholder="Describe the product, material, dimensions..."></textarea></div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeAddModal()">Cancel</button>
+      <button class="modal-save" id="saveBtn" onclick="saveProduct()">✅ Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW ORDER MODAL -->
+<div class="modal-overlay" id="viewOrderModal">
+  <div class="modal">
+    <h3 class="modal-title" id="viewOrderTitle">Order Details</h3>
+    <div id="viewOrderContent"></div>
+    <div class="modal-actions">
+      <button class="modal-cancel" onclick="closeViewOrder()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ADMIN LOGIN PAGE -->
+<div class="admin-login-page" id="adminLoginPage">
+  <div class="al-card">
+    <div class="al-logo">🔐</div>
+    <div class="al-brand">Saravanan Wood Furniture</div>
+    <div class="al-sub">Admin Portal — Staff Only</div>
+    <div class="al-divider"></div>
+    <div class="al-error" id="alError">❌ Wrong password! Try again.</div>
+    <label class="al-label">Admin Password</label>
+    <div class="al-input-wrap">
+      <input class="al-input" id="alInput" type="password" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')checkPw()"/>
+      <button class="al-eye" onclick="toggleEye()" id="alEye">👁️</button>
+    </div>
+    <button class="al-btn" onclick="checkPw()">🔓 Login to Admin Panel</button>
+    <button class="al-back" onclick="closeLoginPage()">← Back to Shop</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════
+//  SUPABASE CONFIG
+// ══════════════════════════════════
+const SB_URL = 'https://jrkfpaoajdoamlmjrsem.supabase.co';
+const SB_KEY = 'sb_publishable_Jgc-zOIuJHicOu8QyoGNvg_WIp6XTxv';
+const BUCKET = 'furniture-images';
+const ADMIN_PW = 'saravanan2024';
+
+const H = {
+  'Content-Type':'application/json',
+  'apikey':SB_KEY,
+  'Authorization':'Bearer '+SB_KEY,
+  'Prefer':'return=representation'
+};
+
+async function dbGet(table,params=''){
+  const r=await fetch(`${SB_URL}/rest/v1/${table}?${params}`,{headers:H});
+  if(!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function dbInsert(table,data){
+  const r=await fetch(`${SB_URL}/rest/v1/${table}`,{method:'POST',headers:H,body:JSON.stringify(data)});
+  if(!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function dbUpdate(table,id,data){
+  const r=await fetch(`${SB_URL}/rest/v1/${table}?id=eq.${id}`,{method:'PATCH',headers:H,body:JSON.stringify(data)});
+  if(!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function dbDelete(table,id){
+  const r=await fetch(`${SB_URL}/rest/v1/${table}?id=eq.${id}`,{method:'DELETE',headers:H});
+  if(!r.ok) throw new Error(await r.text());
+}
+async function uploadImage(file){
+  const ext=file.name.split('.').pop();
+  const fname=`product_${Date.now()}.${ext}`;
+  const r=await fetch(`${SB_URL}/storage/v1/object/${BUCKET}/${fname}`,{
+    method:'POST',
+    headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':file.type},
+    body:file
+  });
+  if(!r.ok) throw new Error(await r.text());
+  return `${SB_URL}/storage/v1/object/public/${BUCKET}/${fname}`;
+}
+
+// ══════════════════════════════════
+//  STATE
+// ══════════════════════════════════
+let products=[];
+let orders=[];
+let cart={};
+let activeFilter='All';
+let adminUnlocked=false;
+let selectedImgFile=null;
+
+// ══════════════════════════════════
+//  INIT
+// ══════════════════════════════════
+async function init(){
+  try{
+    await loadProducts();
+    hideLoader();
+  }catch(e){
+    console.error(e);
+    document.querySelector('.loader-sub').textContent='❌ Connection error!';
+  }
+}
+function hideLoader(){
+  const l=document.getElementById('fullLoader');
+  l.classList.add('hide');
+  setTimeout(()=>l.style.display='none',700);
+}
+
+// ══════════════════════════════════
+//  PRODUCTS
+// ══════════════════════════════════
+async function loadProducts(){
+  products=await dbGet('furniture_products','order=id.asc');
+  renderProducts();
+}
+
+function renderProducts(){
+  const g=document.getElementById('productsGrid');
+  const q=(document.getElementById('searchInput').value||'').toLowerCase();
+  const list=products.filter(p=>{
+    const mc=activeFilter==='All'||p.category===activeFilter;
+    const mq=!q||p.name.toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q)||(p.about||'').toLowerCase().includes(q);
+    return mc&&mq;
+  });
+  document.getElementById('prodCount').textContent=list.length+' items';
+  if(!list.length){
+    g.innerHTML=`<div class="empty-grid"><div class="ei">🔍</div><p>No products found!</p></div>`;
+    return;
+  }
+  g.innerHTML=list.map((p,i)=>{
+    const qty=cart[p.id]||0;
+    const imgHtml=p.image_url
+      ?`<img src="${p.image_url}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='<div class=\\'p-img-placeholder\\'>🪑</div>'">`
+      :`<div class="p-img-placeholder">🪑</div>`;
+    return`<div class="p-card" style="animation-delay:${i*0.06}s">
+      <div class="p-img-wrap">
+        ${imgHtml}
+        <span class="p-cat-badge">${p.category||'Furniture'}</span>
+      </div>
+      <div class="p-body">
+        <div class="p-name">${p.name}</div>
+        <div class="p-about">${p.about||'Premium quality wood furniture'}</div>
+        <div class="p-foot">
+          <div class="p-price">₹${Number(p.price).toLocaleString('en-IN')} <span>/ piece</span></div>
+          ${qty===0
+            ?`<button class="add-btn" onclick="addToCart(${p.id})">+</button>`
+            :`<div class="qty-ctrl">
+                <button class="qty-btn" onclick="changeQty(${p.id},-1)">−</button>
+                <span class="qty-num">${qty}</span>
+                <button class="qty-btn" onclick="changeQty(${p.id},1)">+</button>
+              </div>`
+          }
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setFilter(f,el){
+  activeFilter=f;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  renderProducts();
+}
+
+// ══════════════════════════════════
+//  CART
+// ══════════════════════════════════
+function addToCart(id){cart[id]=(cart[id]||0)+1;syncCart();}
+function changeQty(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0)delete cart[id];
+  syncCart();
+}
+function syncCart(){
+  const t=Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cartCount').textContent=t;
+  renderProducts();
+}
+function openCart(){renderDrawer();document.getElementById('overlay').classList.add('show');document.getElementById('drawer').classList.add('open');}
+function closeCart(){document.getElementById('overlay').classList.remove('show');document.getElementById('drawer').classList.remove('open');}
+
+function renderDrawer(){
+  const items=Object.keys(cart).map(id=>({...products.find(p=>p.id==id),qty:cart[id]})).filter(x=>x.name);
+  const di=document.getElementById('drawerItems');
+  const df=document.getElementById('drawerFoot');
+  if(!items.length){
+    di.innerHTML=`<div class="cart-empty-state"><div class="e">🛒</div><p>Your cart is empty.<br/>Add some furniture!</p></div>`;
+    df.style.display='none';return;
+  }
+  di.innerHTML=items.map(it=>{
+    const imgHtml=it.image_url
+      ?`<img src="${it.image_url}" style="width:64px;height:64px;object-fit:cover;border-radius:10px;" onerror="this.outerHTML='🪑'">`
+      :`🪑`;
+    return`<div class="cart-item">
+      <div class="ci-img">${imgHtml}</div>
+      <div class="ci-info">
+        <div class="ci-name">${it.name}</div>
+        <div class="ci-price">₹${Number(it.price).toLocaleString('en-IN')} × ${it.qty}</div>
+        <div class="ci-actions">
+          <button class="ci-qty-btn" onclick="changeQty(${it.id},-1);renderDrawer();">−</button>
+          <span class="ci-qty">${it.qty}</span>
+          <button class="ci-qty-btn" onclick="changeQty(${it.id},1);renderDrawer();">+</button>
+          <span class="ci-total">₹${(it.price*it.qty).toLocaleString('en-IN')}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  const sub=items.reduce((a,it)=>a+it.price*it.qty,0);
+  document.getElementById('priceSummary').innerHTML=`
+    <div class="sum-row"><span>Subtotal (${items.length} item${items.length>1?'s':''})</span><span>₹${sub.toLocaleString('en-IN')}</span></div>
+    <div class="sum-row"><span>Delivery</span><span style="color:var(--green);font-weight:700;">FREE</span></div>
+    <div class="sum-row total"><span>Total Amount</span><span>₹${sub.toLocaleString('en-IN')}</span></div>`;
+  df.style.display='block';
+}
+
+// ══════════════════════════════════
+//  PLACE ORDER
+// ══════════════════════════════════
+async function placeOrder(){
+  const name=document.getElementById('cName').value.trim();
+  const phone=document.getElementById('cPhone').value.trim();
+  const email=document.getElementById('cEmail').value.trim();
+  const addr=document.getElementById('cAddr').value.trim();
+  const city=document.getElementById('cCity').value.trim();
+  const pin=document.getElementById('cPin').value.trim();
+  if(!name||!phone||!addr||!city||!pin){showToast('⚠️ Please fill all required fields!','#ea580c');return;}
+  if(!/^\d{10}$/.test(phone.replace(/[\s\-]/g,''))){showToast('⚠️ Enter valid 10-digit phone!','#ea580c');return;}
+  if(!/^\d{6}$/.test(pin)){showToast('⚠️ Enter valid 6-digit pincode!','#ea580c');return;}
+  const items=Object.keys(cart).map(id=>({...products.find(p=>p.id==id),qty:cart[id]})).filter(x=>x.name);
+  const sub=items.reduce((a,it)=>a+it.price*it.qty,0);
+  const btn=document.getElementById('placeBtn');
+  btn.disabled=true;btn.textContent='Placing Order...';
+  try{
+    // India time
+    const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+    const orderDate=now.toISOString().split('T')[0];
+    await dbInsert('furniture_orders',{
+      order_code:'SWF'+Date.now(),
+      customer_name:name,phone,email,address:addr,city,pincode:pin,
+      items:items.map(it=>`${it.name} x${it.qty} = ₹${(it.price*it.qty).toLocaleString('en-IN')}`),
+      subtotal:sub,total:sub,status:'pending',
+      order_date:orderDate
+    });
+    cart={};syncCart();closeCart();
+    ['cName','cPhone','cEmail','cAddr','cCity','cPin'].forEach(id=>document.getElementById(id).value='');
+    updatePendingBadge();
+    showToast('🎉 Order placed! We will contact you soon.','#2D6A4F');
+  }catch(e){showToast('❌ Order failed. Try again!','#dc2626');console.error(e);}
+  btn.disabled=false;btn.textContent='🎉 Place Order';
+}
+
+// ══════════════════════════════════
+//  ADMIN ORDERS
+// ══════════════════════════════════
+async function loadOrders(){
+  try{
+    orders=await dbGet('furniture_orders','order=created_at.desc');
+    renderOrdersTable();updateStats();updatePendingBadge();
+  }catch(e){showToast('❌ Failed to load orders','#dc2626');}
+}
+
+function getIndiaDateStr(offset=0){
+  const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  d.setDate(d.getDate()+offset);
+  return d.toISOString().split('T')[0];
+}
+
+function renderOrdersTable(){
+  const sf=document.getElementById('orderFilter').value;
+  const df=document.getElementById('dateFilter').value;
+  const today=getIndiaDateStr(0);
+  const tomorrow=getIndiaDateStr(1);
+  const weekStart=getIndiaDateStr(-6);
+  let list=orders;
+  if(sf!=='all') list=list.filter(o=>o.status===sf);
+  if(df==='today') list=list.filter(o=>o.order_date===today);
+  else if(df==='tomorrow') list=list.filter(o=>o.order_date===tomorrow);
+  else if(df==='week') list=list.filter(o=>o.order_date>=weekStart&&o.order_date<=today);
+
+  const con=document.getElementById('ordersContainer');
+  if(!list.length){
+    con.innerHTML=`<div class="no-data"><div class="ndi">📭</div><p>No orders found.</p></div>`;
+    updateStats();return;
+  }
+
+  // Group by date
+  const groups={};
+  list.forEach(o=>{
+    const d=o.order_date||'Unknown';
+    if(!groups[d]) groups[d]=[];
+    groups[d].push(o);
+  });
+
+  const dateLabel=(d)=>{
+    if(d===today) return `📅 Today — ${formatDate(d)}`;
+    if(d===tomorrow) return `📅 Tomorrow — ${formatDate(d)}`;
+    return `📅 ${formatDate(d)}`;
+  };
+
+  let html='<div style="overflow-x:auto;">';
+  Object.keys(groups).sort((a,b)=>b.localeCompare(a)).forEach(date=>{
+    html+=`<div class="date-group-title">${dateLabel(date)} <span style="font-size:14px;color:var(--muted);font-family:'Jost',sans-serif;">(${groups[date].length} orders)</span></div>`;
+    html+=`<table><thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Time</th><th>Actions</th></tr></thead><tbody>`;
+    groups[date].forEach(o=>{
+      const time=o.created_at?new Date(o.created_at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}):'—';
+      html+=`<tr>
+        <td><span class="order-code">${o.order_code||('#'+o.id)}</span></td>
+        <td class="cust-cell">${o.customer_name}<small>📞 ${o.phone}</small><small>📍 ${o.city}, ${o.pincode}</small></td>
+        <td><div class="items-cell">${Array.isArray(o.items)?o.items.join('<br>'):o.items}</div></td>
+        <td class="price-cell">₹${Number(o.total).toLocaleString('en-IN')}</td>
+        <td>${statusBadge(o.status)}</td>
+        <td class="date-cell">${time}</td>
+        <td><div class="action-btns">
+          <button class="act-btn" style="background:#e8f4fd;color:#2563eb;" onclick="viewOrder(${o.id})">👁 View</button>
+          ${o.status==='pending'?`<button class="act-btn confirm" onclick="updateOrder(${o.id},'confirmed')">✅</button><button class="act-btn cancel" onclick="updateOrder(${o.id},'cancelled')">✕</button>`:''}
+          ${o.status==='confirmed'?`<button class="act-btn cancel" onclick="updateOrder(${o.id},'cancelled')">✕ Cancel</button>`:''}
+          ${o.status==='cancelled'?`<button class="act-btn restore" onclick="updateOrder(${o.id},'pending')">↩ Restore</button>`:''}
+          <button class="act-btn del" onclick="deleteOrder(${o.id})">🗑</button>
+        </div></td>
+      </tr>`;
+    });
+    html+=`</tbody></table>`;
+  });
+  html+='</div>';
+  con.innerHTML=html;
+  updateStats();
+}
+
+function formatDate(d){
+  if(!d||d==='Unknown') return 'Unknown';
+  const [y,m,day]=d.split('-');
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${day} ${months[parseInt(m)-1]} ${y}`;
+}
+
+function statusBadge(s){
+  const l={pending:'⏳ Pending',confirmed:'✅ Confirmed',cancelled:'✕ Cancelled'};
+  return`<span class="sb ${s}"><span class="sb-dot"></span>${l[s]||s}</span>`;
+}
+
+async function updateOrder(id,status){
+  try{
+    await dbUpdate('furniture_orders',id,{status});
+    const o=orders.find(x=>x.id===id);if(o) o.status=status;
+    renderOrdersTable();updateStats();updatePendingBadge();
+    const msgs={confirmed:'✅ Order confirmed!',cancelled:'Order cancelled.',pending:'Order restored.'};
+    const cols={confirmed:'#2D6A4F',cancelled:'#dc2626',pending:'#ea580c'};
+    showToast(msgs[status],cols[status]);
+  }catch(e){showToast('❌ Update failed','#dc2626');}
+}
+
+async function deleteOrder(id){
+  if(!confirm('Permanently delete this order?')) return;
+  try{
+    await dbDelete('furniture_orders',id);
+    orders=orders.filter(o=>o.id!==id);
+    renderOrdersTable();updateStats();updatePendingBadge();
+    showToast('🗑️ Order deleted.','#ea580c');
+  }catch(e){showToast('❌ Delete failed','#dc2626');}
+}
+
+function viewOrder(id){
+  const o=orders.find(x=>x.id===id);if(!o) return;
+  document.getElementById('viewOrderTitle').textContent='Order — '+(o.order_code||('#'+o.id));
+  document.getElementById('viewOrderContent').innerHTML=`
+    <div class="order-detail-grid">
+      <div class="od-field"><div class="od-label">Customer Name</div><div class="od-val">${o.customer_name}</div></div>
+      <div class="od-field"><div class="od-label">Phone</div><div class="od-val">${o.phone}</div></div>
+      <div class="od-field"><div class="od-label">Email</div><div class="od-val">${o.email||'—'}</div></div>
+      <div class="od-field"><div class="od-label">City</div><div class="od-val">${o.city}</div></div>
+      <div class="od-field full" style="grid-column:1/-1"><div class="od-label">Address</div><div class="od-val">${o.address}, ${o.city} - ${o.pincode}</div></div>
+      <div class="od-field"><div class="od-label">Order Date</div><div class="od-val">${formatDate(o.order_date)}</div></div>
+      <div class="od-field"><div class="od-label">Status</div><div class="od-val">${statusBadge(o.status)}</div></div>
+    </div>
+    <div class="od-items">
+      <div style="font-weight:700;margin-bottom:10px;font-size:14px;">Items Ordered:</div>
+      ${(Array.isArray(o.items)?o.items:[o.items]).map(i=>`<div class="od-item-row"><span>${i}</span></div>`).join('')}
+      <div class="od-item-row" style="font-weight:700;font-size:15px;color:var(--wood);margin-top:6px;">
+        <span>Total</span><span>₹${Number(o.total).toLocaleString('en-IN')}</span>
+      </div>
+    </div>`;
+  document.getElementById('viewOrderModal').classList.add('show');
+}
+function closeViewOrder(){document.getElementById('viewOrderModal').classList.remove('show');}
+
+function updateStats(){
+  const t=orders.length;
+  const p=orders.filter(o=>o.status==='pending').length;
+  const c=orders.filter(o=>o.status==='confirmed').length;
+  const rev=orders.filter(o=>o.status==='confirmed').reduce((a,o)=>a+Number(o.total),0);
+  document.getElementById('st-total').textContent=t;
+  document.getElementById('st-pending').textContent=p;
+  document.getElementById('st-confirmed').textContent=c;
+  document.getElementById('st-revenue').textContent='₹'+rev.toLocaleString('en-IN');
+}
+function updatePendingBadge(){
+  document.getElementById('pendingBadge').textContent=orders.filter(o=>o.status==='pending').length;
+}
+
+// ══════════════════════════════════
+//  ADMIN PRODUCTS
+// ══════════════════════════════════
+function renderProdTable(){
+  document.getElementById('prodBody').innerHTML=products.map(p=>{
+    const imgHtml=p.image_url
+      ?`<img src="${p.image_url}" class="prod-thumb" onerror="this.outerHTML='<div class=\\'prod-thumb\\'>🪑</div>'">`
+      :`<div class="prod-thumb">🪑</div>`;
+    return`<tr>
+      <td>${imgHtml}</td>
+      <td style="font-weight:700;font-family:'Cormorant Garamond',serif;font-size:18px;">${p.name}</td>
+      <td><span class="prod-cat-badge">${p.category||'—'}</span></td>
+      <td style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--wood);">₹${Number(p.price).toLocaleString('en-IN')}</td>
+      <td style="font-size:13px;color:var(--muted);max-width:200px;">${p.about||'—'}</td>
+      <td><button class="act-btn del" onclick="delProduct(${p.id})">🗑 Remove</button></td>
+    </tr>`;
+  }).join('');
+}
+
+async function delProduct(id){
+  if(!confirm('Remove this product?')) return;
+  try{
+    await dbDelete('furniture_products',id);
+    products=products.filter(p=>p.id!==id);
+    delete cart[id];syncCart();
+    renderProdTable();renderProducts();
+    showToast('🗑️ Product removed.','#ea580c');
+  }catch(e){showToast('❌ Delete failed','#dc2626');}
+}
+
+// ══════════════════════════════════
+//  ADD PRODUCT MODAL
+// ══════════════════════════════════
+function openAddModal(){document.getElementById('addModal').classList.add('show');}
+function closeAddModal(){
+  document.getElementById('addModal').classList.remove('show');
+  selectedImgFile=null;
+  document.getElementById('imgPreview').style.display='none';
+  document.getElementById('imgPlaceholder').style.display='block';
+  document.getElementById('imgUploadArea').classList.remove('has-img');
+  ['mName','mPrice','mAbout'].forEach(id=>document.getElementById(id).value='');
+}
+
+function handleImgSelect(input){
+  const file=input.files[0];if(!file) return;
+  selectedImgFile=file;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const prev=document.getElementById('imgPreview');
+    prev.src=e.target.result;
+    prev.style.display='block';
+    document.getElementById('imgPlaceholder').style.display='none';
+    document.getElementById('imgUploadArea').classList.add('has-img');
+  };
+  reader.readAsDataURL(file);
+}
+
+async function saveProduct(){
+  const name=document.getElementById('mName').value.trim();
+  const price=parseFloat(document.getElementById('mPrice').value);
+  if(!name||!price||price<=0){showToast('⚠️ Name and price required!','#ea580c');return;}
+  const btn=document.getElementById('saveBtn');
+  btn.disabled=true;btn.textContent='Saving...';
+  try{
+    let imageUrl='';
+    if(selectedImgFile){
+      showToast('📤 Uploading image...','#2563eb');
+      imageUrl=await uploadImage(selectedImgFile);
+    }
+    const res=await dbInsert('furniture_products',{
+      name,
+      category:document.getElementById('mCat').value,
+      price,
+      about:document.getElementById('mAbout').value.trim()||'Premium quality wood furniture',
+      image_url:imageUrl
+    });
+    products.push(res[0]);
+    renderProdTable();renderProducts();
+    closeAddModal();
+    showToast('✅ Product added successfully!','#2D6A4F');
+  }catch(e){showToast('❌ Failed to save product','#dc2626');console.error(e);}
+  btn.disabled=false;btn.textContent='✅ Save Product';
+}
+
+// ══════════════════════════════════
+//  PAGE & TABS
+// ══════════════════════════════════
+function showPage(p,el){
+  if(p==='admin'&&!adminUnlocked){
+    document.getElementById('adminLoginPage').classList.add('show');
+    document.getElementById('alInput').value='';
+    document.getElementById('alError').classList.remove('show');
+    setTimeout(()=>document.getElementById('alInput').focus(),200);
+    return;
+  }
+  document.getElementById('userPage').classList.toggle('active',p==='user');
+  document.getElementById('adminPage').classList.toggle('active',p==='admin');
+  document.querySelectorAll('.hnav').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('logoutBtn').style.display=p==='admin'?'inline-flex':'none';
+  if(p==='admin'){loadOrders();renderProdTable();}
+}
+function switchTab(tab,el){
+  document.querySelectorAll('.atab').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('on'));
+  document.getElementById('panel-'+tab).classList.add('on');
+  if(tab==='products') renderProdTable();
+  if(tab==='orders') loadOrders();
+}
+
+// ══════════════════════════════════
+//  ADMIN LOGIN
+// ══════════════════════════════════
+function checkPw(){
+  const pw=document.getElementById('alInput').value.trim();
+  if(pw===ADMIN_PW){
+    adminUnlocked=true;
+    document.getElementById('adminLoginPage').classList.remove('show');
+    document.getElementById('userPage').classList.remove('active');
+    document.getElementById('adminPage').classList.add('active');
+    document.getElementById('shopNavBtn').classList.remove('active');
+    document.getElementById('adminNavBtn').classList.add('active');
+    document.getElementById('logoutBtn').style.display='inline-flex';
+    loadOrders();renderProdTable();
+  }else{
+    document.getElementById('alError').classList.add('show');
+    document.getElementById('alInput').value='';
+    document.getElementById('alInput').focus();
+  }
+}
+function closeLoginPage(){
+  document.getElementById('adminLoginPage').classList.remove('show');
+  document.getElementById('alInput').value='';
+  document.getElementById('alError').classList.remove('show');
+}
+function toggleEye(){
+  const inp=document.getElementById('alInput');
+  const btn=document.getElementById('alEye');
+  inp.type=inp.type==='password'?'text':'password';
+  btn.textContent=inp.type==='password'?'👁️':'🙈';
+}
+function adminLogout(){
+  adminUnlocked=false;
+  document.getElementById('logoutBtn').style.display='none';
+  document.getElementById('adminPage').classList.remove('active');
+  document.getElementById('userPage').classList.add('active');
+  document.getElementById('adminNavBtn').classList.remove('active');
+  document.getElementById('shopNavBtn').classList.add('active');
+  showToast('👋 Logged out from Admin.','#1c1c1e');
+}
+
+// ══════════════════════════════════
+//  TOAST
+// ══════════════════════════════════
+let toastTimer;
+function showToast(msg,color='#2D6A4F'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.background=color;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// START
+init();
+</script>
+</body>
+</html>
